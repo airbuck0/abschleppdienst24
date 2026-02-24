@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Layout
+  title="Impressum | Abschleppdienst24"
+  description="Impressum von Abschleppdienst24 – Ihr Abschleppdienst und Pannenhilfe in der Schweiz."
+  noindex={true}
+>
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading font-extrabold text-3xl text-primary mb-8">Impressum</h1>
+      <div class="space-y-6 text-text-muted">
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">Angaben gemäss Art. 3 UWG</h2>
+          <p>{siteConfig.name}</p>
+          <p>{siteConfig.address.street}</p>
+          <p>{siteConfig.address.zip} {siteConfig.address.city}</p>
+          <p>{siteConfig.address.country}</p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">Kontakt</h2>
+          <p>Telefon: <a href={siteConfig.phoneLink} class="text-primary hover:underline">{siteConfig.phone}</a></p>
+          <p>E-Mail: <a href={`mailto:${siteConfig.email}`} class="text-primary hover:underline">{siteConfig.email}</a></p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">Haftungsausschluss</h2>
+          <p>
+            Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">Urheberrechte</h2>
+          <p>
+            Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf dieser Website gehören ausschliesslich dem Betreiber dieser Website oder den speziell genannten Rechteinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung des Urheberrechtsträgers im Voraus einzuholen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

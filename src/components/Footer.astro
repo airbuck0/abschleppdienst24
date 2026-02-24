@@ -1,0 +1,80 @@
+---
+import { siteConfig, navigation, services, locations } from '../data/siteConfig';
+---
+
+<footer class="bg-primary-dark text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Company Info -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">
+          Abschlepp<span class="text-accent">dienst24</span>
+        </h3>
+        <p class="text-white/70 text-sm mb-4">
+          Ihr zuverlässiger Abschleppdienst und Pannenhilfe in der Schweiz. 24/7 erreichbar, faire Preise, schnell vor Ort.
+        </p>
+        <div class="space-y-2 text-sm text-white/70">
+          <p>{siteConfig.address.street}</p>
+          <p>{siteConfig.address.zip} {siteConfig.address.city}</p>
+          <p>
+            <a href={siteConfig.phoneLink} class="hover:text-accent transition-colors">{siteConfig.phone}</a>
+          </p>
+          <p>
+            <a href={`mailto:${siteConfig.email}`} class="hover:text-accent transition-colors">{siteConfig.email}</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Navigation</h3>
+        <nav class="space-y-2">
+          {navigation.map(item => (
+            <a href={item.href} class="block text-sm text-white/70 hover:text-accent transition-colors">
+              {item.label}
+            </a>
+          ))}
+          <a href="/impressum" class="block text-sm text-white/70 hover:text-accent transition-colors">Impressum</a>
+          <a href="/datenschutz" class="block text-sm text-white/70 hover:text-accent transition-colors">Datenschutz</a>
+        </nav>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Dienstleistungen</h3>
+        <nav class="space-y-2">
+          {services.map(service => (
+            <a href={`/dienstleistungen/${service.slug}`} class="block text-sm text-white/70 hover:text-accent transition-colors">
+              {service.name}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Locations -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Standorte</h3>
+        <nav class="space-y-2">
+          {locations.slice(0, 10).map(loc => (
+            <a href={`/standorte/${loc.slug}`} class="block text-sm text-white/70 hover:text-accent transition-colors">
+              Abschleppdienst {loc.name}
+            </a>
+          ))}
+          <a href="/standorte" class="block text-sm text-accent hover:text-accent-light transition-colors font-medium">
+            Alle Standorte →
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-white/50">
+        &copy; {new Date().getFullYear()} {siteConfig.name}. Alle Rechte vorbehalten.
+      </p>
+      <div class="flex items-center gap-6 text-sm text-white/50">
+        <a href="/impressum" class="hover:text-white transition-colors">Impressum</a>
+        <a href="/datenschutz" class="hover:text-white transition-colors">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>

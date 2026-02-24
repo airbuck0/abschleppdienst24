@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { blogPosts } from '../data/blogPosts';
+
+const sortedPosts = [...blogPosts].sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+---
+
+<Layout
+  title="Blog – Abschleppdienst & Pannenhilfe Ratgeber | Abschleppdienst24"
+  description="Ratgeber rund um Abschleppdienst, Pannenhilfe & Autopannen in der Schweiz. Tipps zu Kosten, Starthilfe, Reifenwechsel und mehr."
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white">
+        Ratgeber & <span class="text-accent">Blog</span>
+      </h1>
+      <p class="text-white/80 text-lg mt-4 max-w-2xl mx-auto">
+        Nützliche Tipps und Informationen rund um Abschleppdienst, Pannenhilfe und Autopannen in der Schweiz.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {sortedPosts.map(post => (
+          <a href={`/blog/${post.slug}`} class="group bg-surface hover:bg-white border border-transparent hover:border-primary/10 rounded-xl overflow-hidden transition-all hover:shadow-lg">
+            <div class="p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="bg-accent/10 text-accent text-xs font-semibold px-2 py-1 rounded">{post.category}</span>
+                <span class="text-text-muted text-xs">{post.readingTime}</span>
+              </div>
+              <h2 class="font-heading font-bold text-lg text-primary group-hover:text-primary-light transition-colors mb-2">
+                {post.title}
+              </h2>
+              <p class="text-text-muted text-sm mb-4">{post.excerpt}</p>
+              <div class="flex items-center justify-between text-xs text-text-muted">
+                <span>{new Date(post.publishDate).toLocaleDateString('de-CH')}</span>
+                <span class="text-primary-light font-medium group-hover:translate-x-1 transition-transform">Weiterlesen →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</Layout>

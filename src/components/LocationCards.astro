@@ -1,0 +1,39 @@
+---
+import { locations } from '../data/siteConfig';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const displayLocations = limit ? locations.slice(0, limit) : locations;
+---
+
+<section class="py-16 bg-surface">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-sm uppercase tracking-wider">Schweizweiter Service</span>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-primary mt-2">Abschleppdienst in Ihrer Nähe</h2>
+      <p class="text-text-muted mt-4 max-w-2xl mx-auto">Unser Pannendienst-Netzwerk deckt die gesamte Deutschschweiz ab. Wählen Sie Ihren Standort.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {displayLocations.map(loc => (
+        <a
+          href={`/standorte/${loc.slug}`}
+          class="bg-white hover:bg-primary hover:text-white rounded-xl p-4 text-center transition-all hover:shadow-lg group"
+        >
+          <div class="text-2xl mb-2">📍</div>
+          <h3 class="font-heading font-bold text-sm text-primary group-hover:text-white transition-colors">{loc.name}</h3>
+          <p class="text-xs text-text-muted group-hover:text-white/70 transition-colors">{loc.canton}</p>
+        </a>
+      ))}
+    </div>
+    {limit && limit < locations.length && (
+      <div class="text-center mt-8">
+        <a href="/standorte" class="text-primary hover:text-primary-light font-semibold text-sm transition-colors">
+          Alle {locations.length} Standorte anzeigen →
+        </a>
+      </div>
+    )}
+  </div>
+</section>

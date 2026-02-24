@@ -1,0 +1,237 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import TrustBadges from '../../components/TrustBadges.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import FAQ from '../../components/FAQ.astro';
+import { locations, siteConfig } from '../../data/siteConfig';
+import { locationContent } from '../../data/locationContent';
+
+export function getStaticPaths() {
+  return Object.keys(locationContent).map(slug => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const loc = locationContent[slug];
+const locConfig = locations.find(l => l.slug === slug);
+const nearbyLocations = locations.filter(l => l.slug !== slug).slice(0, 6);
+---
+
+<Layout
+  title={`Abschleppdienst ${loc.name} | 24h Pannenhilfe & Pannendienst ${loc.canton}`}
+  description={`Abschleppdienst ${loc.name} ✓ 24/7 Pannenhilfe ✓ ${loc.arrivalTime} vor Ort ✓ Faire Preise ab CHF 149 ✓ Starthilfe, Reifenwechsel & Fahrzeugbergung in ${loc.name}. Jetzt anrufen!`}
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-primary via-primary-dark to-primary-dark py-16 md:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 right-10 w-64 h-64 bg-accent rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 left-10 w-48 h-48 bg-white rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <nav class="text-sm text-white/60 mb-4">
+            <a href="/" class="hover:text-white">Home</a>
+            <span class="mx-2">/</span>
+            <a href="/standorte" class="hover:text-white">Standorte</a>
+            <span class="mx-2">/</span>
+            <span class="text-white">{loc.name}</span>
+          </nav>
+          <div class="inline-flex items-center gap-2 bg-accent/20 text-accent px-3 py-1 rounded-full text-sm font-medium mb-6">
+            <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+            24/7 Einsatzbereit in {loc.name}
+          </div>
+          <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white leading-tight">
+            Abschleppdienst<br />
+            <span class="text-accent">{loc.name}</span>
+          </h1>
+          <p class="text-white/80 text-lg mt-6 max-w-lg">
+            {loc.introText.substring(0, 200)}...
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 mt-8">
+            <a
+              href={siteConfig.phoneLink}
+              class="bg-cta-red hover:bg-cta-red-dark text-white font-bold py-4 px-8 rounded-lg transition-colors flex items-center justify-center gap-2 text-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              {siteConfig.phone}
+            </a>
+          </div>
+          <div class="mt-8">
+            <TrustBadges />
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-2xl">
+          <h2 class="font-heading font-bold text-xl text-primary mb-4">Pannenhilfe in {loc.name} anfordern</h2>
+          <ContactForm location={loc.name} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Content -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-10">
+        <!-- Intro -->
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Abschleppdienst & Pannenhilfe in {loc.name}</h2>
+          <p class="text-text-muted">{loc.introText}</p>
+        </div>
+
+        <!-- Quick Facts -->
+        <div class="bg-surface rounded-xl p-6">
+          <h3 class="font-heading font-bold text-lg text-primary mb-4">Schnelle Fakten – Abschleppdienst {loc.name}</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+            <div>
+              <p class="text-text-muted">Anfahrtszeit</p>
+              <p class="font-bold text-primary">{loc.arrivalTime}</p>
+            </div>
+            <div>
+              <p class="text-text-muted">Verfügbarkeit</p>
+              <p class="font-bold text-primary">24/7</p>
+            </div>
+            <div>
+              <p class="text-text-muted">Kanton</p>
+              <p class="font-bold text-primary">{loc.cantonFull} ({loc.canton})</p>
+            </div>
+            <div>
+              <p class="text-text-muted">Preise ab</p>
+              <p class="font-bold text-accent">CHF 149</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Us -->
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Warum Abschleppdienst24 in {loc.name}?</h2>
+          <p class="text-text-muted">{loc.whyUsText}</p>
+        </div>
+
+        <!-- Area Coverage -->
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Einsatzgebiet in {loc.name} und Umgebung</h2>
+          <p class="text-text-muted mb-4">{loc.areaText}</p>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+            {loc.districts.map(d => (
+              <div class="bg-surface rounded-lg px-3 py-2 text-sm text-text-muted flex items-center gap-2">
+                <span class="text-accent">●</span> {d}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Emergency -->
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Notfall in {loc.name}? So handeln Sie richtig</h2>
+          <p class="text-text-muted">{loc.emergencyText}</p>
+        </div>
+
+        <!-- Costs -->
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Abschleppdienst Kosten in {loc.name}</h2>
+          <p class="text-text-muted">{loc.costText}</p>
+        </div>
+
+        <!-- Local Tips -->
+        <div>
+          <h3 class="font-heading font-bold text-lg text-primary mb-4">Lokale Tipps für Pannen in {loc.name}</h3>
+          <ul class="space-y-3">
+            {loc.localTips.map(tip => (
+              <li class="flex items-start gap-3 text-text-muted text-sm">
+                <span class="text-accent mt-0.5 flex-shrink-0">💡</span>
+                {tip}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Safety -->
+        <div>
+          <h3 class="font-heading font-bold text-lg text-primary mb-4">Sicherheitshinweise für {loc.name}</h3>
+          <p class="text-text-muted">{loc.safetySection}</p>
+        </div>
+
+        <!-- Neighborhood Guide -->
+        <div>
+          <h3 class="font-heading font-bold text-lg text-primary mb-4">Quartierführer – Pannenhilfe in {loc.name}</h3>
+          <p class="text-text-muted">{loc.neighborhoodGuide}</p>
+        </div>
+
+        <!-- Landmarks -->
+        <div class="bg-surface rounded-xl p-6">
+          <h3 class="font-heading font-bold text-lg text-primary mb-3">Bekannte Orientierungspunkte in {loc.name}</h3>
+          <div class="flex flex-wrap gap-2">
+            {loc.landmarks.map(l => (
+              <span class="bg-white px-3 py-1.5 rounded-full text-sm text-text-muted">{l}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <ServiceCards />
+
+  <!-- Process -->
+  <ProcessSteps />
+
+  <!-- CTA -->
+  <CTABanner
+    title={`Pannenhilfe in ${loc.name} – Jetzt anrufen!`}
+    subtitle={`24/7 Abschleppdienst in ${loc.name} und Umgebung. In ${loc.arrivalTime} bei Ihnen.`}
+  />
+
+  <!-- Local FAQ -->
+  <FAQ title={`FAQ – Abschleppdienst ${loc.name}`} items={loc.faq} />
+
+  <!-- Nearby Locations -->
+  <section class="py-16 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading font-bold text-2xl text-primary mb-8 text-center">Abschleppdienst in weiteren Städten</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {nearbyLocations.map(n => (
+          <a href={`/standorte/${n.slug}`} class="bg-white hover:bg-primary hover:text-white rounded-xl p-4 text-center transition-all hover:shadow-lg group">
+            <p class="font-heading font-bold text-sm text-primary group-hover:text-white">{n.name}</p>
+            <p class="text-xs text-text-muted group-hover:text-white/70">{n.canton}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": `Abschleppdienst24 ${loc.name}`,
+    "url": `${siteConfig.url}/standorte/${slug}`,
+    "telephone": siteConfig.phoneInternational,
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": loc.zip,
+      "addressLocality": loc.name,
+      "addressRegion": loc.canton,
+      "addressCountry": "CH"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "priceRange": siteConfig.priceRange,
+    "areaServed": {
+      "@type": "City",
+      "name": loc.name
+    },
+    "serviceType": ["Abschleppdienst","Pannenhilfe","Pannendienst","Starthilfe","Fahrzeugbergung"]
+  })} />
+</Layout>

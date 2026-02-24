@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import LocationCards from '../components/LocationCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Layout
+  title="Abschleppdienst Schweiz 24h | Auto abschleppen lassen ☎ 0800 24 00 24"
+  description="Professioneller Abschleppdienst in der ganzen Schweiz. ✓ 24/7 verfügbar ✓ Ab CHF 149 ✓ Ø 25 Min. Anfahrt ✓ Alle Fahrzeugtypen. Jetzt Auto abschleppen lassen!"
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <nav class="text-sm text-white/60 mb-4">
+            <a href="/" class="hover:text-white">Home</a>
+            <span class="mx-2">/</span>
+            <span class="text-white">Abschleppdienst</span>
+          </nav>
+          <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white leading-tight">
+            Abschleppdienst <span class="text-accent">Schweiz</span> – 24/7
+          </h1>
+          <p class="text-white/80 text-lg mt-6 max-w-lg">
+            Ihr Fahrzeug muss abgeschleppt werden? Unser professioneller Abschleppdienst ist rund um die Uhr in der ganzen Schweiz für Sie da. Schnell, fair und zuverlässig.
+          </p>
+          <div class="mt-8">
+            <TrustBadges />
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-2xl">
+          <h2 class="font-heading font-bold text-xl text-primary mb-4">Abschleppservice anfordern</h2>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading font-bold text-2xl md:text-3xl text-primary mb-6">Professioneller Abschleppdienst in der Schweiz</h2>
+      <div class="space-y-4 text-text-muted">
+        <p>
+          Wenn Ihr <strong>Auto liegen geblieben</strong> ist oder nach einem <strong>Unfall abgeschleppt</strong> werden muss, sind wir für Sie da. Abschleppdienst24 bietet einen schweizweiten <strong>Abschleppservice</strong> für alle Fahrzeugtypen – PKW, SUV, Transporter, Motorräder und sogar LKW.
+        </p>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Wann brauchen Sie einen Abschleppdienst?</h3>
+        <ul class="space-y-2 list-none">
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Motorschaden</strong> – Motor springt nicht an oder geht während der Fahrt aus</li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Getriebeschaden</strong> – Gang lässt sich nicht einlegen</li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Unfall</strong> – Fahrzeug ist nicht mehr fahrbereit</li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Elektronikausfall</strong> – Steuergerät defekt, keine Funktion</li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Reifenschaden</strong> – Kein Ersatzreifen vorhanden</li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-1">✓</span> <strong>Kraftstoffmangel</strong> – Tank leer, kein Diesel/Benzin</li>
+        </ul>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Abschleppdienst Kosten in der Schweiz</h3>
+        <p>
+          Unsere <strong>Abschlepp-Preise beginnen ab CHF 149</strong> für einen Standard-Abschleppvorgang bis 50 km. Der genaue Preis hängt von folgenden Faktoren ab: Entfernung zum Zielort, Tageszeit (Nachtzuschlag ab 22 Uhr), Fahrzeugtyp und -grösse, sowie besondere Umstände (Autobahn, Bergung nötig). Wir kommunizieren den Preis immer <strong>transparent im Voraus</strong>.
+        </p>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Ablauf: Auto abschleppen lassen</h3>
+        <p>
+          Der Ablauf ist einfach: Sie rufen uns an unter <strong>{siteConfig.phone}</strong>, teilen uns Ihren Standort mit, und unser nächster verfügbarer Abschleppdienst macht sich sofort auf den Weg. In der Regel sind wir in <strong>20 bis 40 Minuten</strong> bei Ihnen. Ihr Fahrzeug wird dann sicher auf den Abschleppwagen geladen und zum Wunschziel transportiert.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+  <LocationCards limit={10} />
+  <CTABanner title="Auto abschleppen lassen?" subtitle="Rufen Sie jetzt an – wir sind in Ø 25 Minuten bei Ihnen." />
+  <FAQ />
+</Layout>

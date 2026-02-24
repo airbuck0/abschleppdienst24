@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Layout
+  title="Datenschutzerklärung | Abschleppdienst24"
+  description="Datenschutzerklärung von Abschleppdienst24 – Informationen zum Schutz Ihrer personenbezogenen Daten."
+  noindex={true}
+>
+  <section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading font-extrabold text-3xl text-primary mb-8">Datenschutzerklärung</h1>
+      <div class="space-y-6 text-text-muted text-sm">
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">1. Verantwortliche Stelle</h2>
+          <p>{siteConfig.name}, {siteConfig.address.street}, {siteConfig.address.zip} {siteConfig.address.city}</p>
+          <p>E-Mail: <a href={`mailto:${siteConfig.email}`} class="text-primary hover:underline">{siteConfig.email}</a></p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">2. Erhebung und Verwendung von Daten</h2>
+          <p>
+            Wir erheben personenbezogene Daten nur, wenn Sie uns diese im Rahmen einer Kontaktaufnahme (z.B. über das Kontaktformular oder per Telefon) freiwillig mitteilen. Diese Daten werden ausschliesslich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben, sofern dies nicht zur Auftragserfüllung notwendig ist.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">3. Cookies</h2>
+          <p>
+            Diese Website verwendet technisch notwendige Cookies. Es werden keine Tracking-Cookies oder Cookies zu Werbezwecken eingesetzt. Technisch notwendige Cookies dienen der korrekten Darstellung und Funktion der Website.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">4. Google Fonts</h2>
+          <p>
+            Diese Website nutzt Google Fonts, einen Dienst der Google LLC. Beim Aufruf unserer Seiten werden Schriftarten von Google-Servern geladen. Dabei wird Ihre IP-Adresse an Google übermittelt. Weitere Informationen finden Sie in der Datenschutzerklärung von Google.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">5. Kontaktformular</h2>
+          <p>
+            Wenn Sie uns über das Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen angegebenen Kontaktdaten zur Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">6. Ihre Rechte</h2>
+          <p>
+            Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger sowie den Zweck der Datenverarbeitung. Sie haben ausserdem das Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen. Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit an uns wenden.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-xl text-primary mb-2">7. Änderungen</h2>
+          <p>
+            Wir behalten uns vor, diese Datenschutzerklärung jederzeit anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

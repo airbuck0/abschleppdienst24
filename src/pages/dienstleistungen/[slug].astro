@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import TrustBadges from '../../components/TrustBadges.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import FAQ from '../../components/FAQ.astro';
+import { services, siteConfig } from '../../data/siteConfig';
+
+const serviceContent: Record<string, { intro: string; details: string; benefits: string[] }> = {
+  abschleppdienst: {
+    intro: 'Unser professioneller Abschleppdienst transportiert Ihr Fahrzeug sicher und schnell zur Werkstatt Ihrer Wahl. Wir schleppen alle Fahrzeugtypen ab – PKW, SUV, Transporter und Motorräder.',
+    details: 'Ob Motorschaden, Getriebeproblem oder Unfall – wenn Ihr Fahrzeug nicht mehr fahrbereit ist, sind wir für Sie da. Unser Fuhrpark umfasst moderne Abschleppfahrzeuge mit Ladefläche und Seilwinde für jede Situation. Ihr Auto wird schonend transportiert, ohne zusätzliche Schäden.',
+    benefits: ['Alle Fahrzeugtypen', 'Schonender Transport', 'Werkstatt Ihrer Wahl', 'Versicherungsabwicklung'],
+  },
+  pannenhilfe: {
+    intro: 'Unsere Pannenhilfe-Mechaniker beheben viele Probleme direkt vor Ort. Von der Starthilfe bis zur Kleinreparatur – schnell und professionell.',
+    details: 'Nicht jede Panne erfordert ein Abschleppen. Unsere ausgebildeten Mechaniker diagnostizieren das Problem vor Ort und führen Sofortreparaturen durch. Das spart Ihnen Zeit und Geld.',
+    benefits: ['Vor-Ort-Diagnose', 'Sofortreparatur möglich', 'Keine Mitgliedschaft nötig', 'Professionelles Werkzeug'],
+  },
+  starthilfe: {
+    intro: 'Batterie leer? Unser Starthilfe-Service überbrückt Ihr Fahrzeug professionell und prüft den Zustand Ihrer Batterie. In wenigen Minuten fahren Sie wieder.',
+    details: 'Eine leere Batterie ist eine der häufigsten Pannenursachen in der Schweiz, besonders im Winter. Unsere Techniker kommen mit professionellen Überbrückungskabeln und Ladegeräten zu Ihnen. Wir prüfen nach dem Überbrücken auch den Zustand Ihrer Batterie und beraten Sie, ob ein Austausch nötig ist.',
+    benefits: ['Professionelles Überbrücken', 'Batterietest inklusive', 'Schnell erledigt', 'Auch für Start-Stopp-Systeme'],
+  },
+  reifenwechsel: {
+    intro: 'Reifenpanne unterwegs? Wir wechseln Ihren Reifen direkt am Strassenrand – schnell, sicher und professionell.',
+    details: 'Ein platter Reifen kann schnell gefährlich werden, besonders auf der Autobahn. Unsere Pannendienst-Teams wechseln Ihren Reifen fachgerecht vor Ort. Falls kein Ersatzrad vorhanden ist, transportieren wir Ihr Fahrzeug zur nächsten Garage.',
+    benefits: ['Wechsel am Strassenrand', 'Auch ohne Ersatzrad', 'Drehmoment korrekt', 'Sicherheitscheck'],
+  },
+  fahrzeugbergung: {
+    intro: 'Professionelle Fahrzeugbergung nach Unfällen, von Böschungen oder aus Gräben. Unsere Bergungsteams arbeiten sicher und effizient.',
+    details: 'Bei Unfällen, Abkommen von der Fahrbahn oder anderen Missgeschicken bergen wir Ihr Fahrzeug professionell. Wir verfügen über Schwerlast-Abschleppfahrzeuge mit Seilwinden und Kränen für komplexe Bergungen. Die Sicherheit aller Beteiligten steht dabei immer an erster Stelle.',
+    benefits: ['Unfallbergung', 'Böschungs-/Grabenrettung', 'Schwerlast-Equipment', 'Versicherungskoordination'],
+  },
+  fahrzeugtransport: {
+    intro: 'Sicherer Fahrzeugtransport in der ganzen Schweiz. Wir transportieren Ihr Auto zur Werkstatt, zum Händler oder an Ihre Wunschadresse.',
+    details: 'Ob Werkstattbesuch, Fahrzeugkauf oder Umzug – wir transportieren Ihr Fahrzeug sicher und zuverlässig an jeden Ort in der Schweiz. Unser Fahrzeugtransport eignet sich auch für Oldtimer, Sportwagen oder nicht zugelassene Fahrzeuge.',
+    benefits: ['Schweizweiter Transport', 'Auch Oldtimer & Sportwagen', 'Geschlossener Transport möglich', 'Termingerecht'],
+  },
+};
+
+export function getStaticPaths() {
+  return services.map(s => ({
+    params: { slug: s.slug },
+    props: { service: s },
+  }));
+}
+
+const { service } = Astro.props;
+const content = serviceContent[service.slug];
+const otherServices = services.filter(s => s.slug !== service.slug);
+---
+
+<Layout
+  title={`${service.name} Schweiz 24/7 | ${service.price} | Abschleppdienst24`}
+  description={service.description}
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <nav class="text-sm text-white/60 mb-4">
+            <a href="/" class="hover:text-white">Home</a>
+            <span class="mx-2">/</span>
+            <span class="text-white">{service.name}</span>
+          </nav>
+          <div class="text-5xl mb-4">{service.icon}</div>
+          <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white leading-tight">
+            {service.name} <span class="text-accent">Schweiz</span>
+          </h1>
+          <p class="text-white/80 text-lg mt-6 max-w-lg">{content.intro}</p>
+          <div class="text-accent text-2xl font-bold mt-4">{service.price}</div>
+          <div class="mt-8">
+            <TrustBadges />
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-2xl">
+          <h2 class="font-heading font-bold text-xl text-primary mb-4">{service.name} anfordern</h2>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading font-bold text-2xl text-primary mb-4">{service.name} – Professionell & Schnell</h2>
+      <p class="text-text-muted mb-6">{content.details}</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {content.benefits.map(b => (
+          <div class="bg-surface rounded-xl p-4 text-center">
+            <span class="text-accent text-lg">✓</span>
+            <p class="text-sm font-medium text-text mt-1">{b}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <!-- Other Services -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading font-bold text-2xl text-primary mb-8 text-center">Weitere Dienstleistungen</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {otherServices.map(s => (
+          <a href={`/dienstleistungen/${s.slug}`} class="group bg-surface hover:bg-white border border-transparent hover:border-primary/10 rounded-xl p-6 transition-all hover:shadow-lg">
+            <div class="text-3xl mb-3">{s.icon}</div>
+            <h3 class="font-heading font-bold text-primary group-hover:text-primary-light transition-colors">{s.name}</h3>
+            <p class="text-text-muted text-sm mt-2">{s.description}</p>
+            <span class="text-accent font-bold text-sm mt-2 inline-block">{s.price}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner title={`${service.name} jetzt anfordern!`} />
+  <FAQ />
+</Layout>

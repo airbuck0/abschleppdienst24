@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { locations } from '../../data/siteConfig';
+---
+
+<Layout
+  title="Abschleppdienst Standorte Schweiz | 17+ Städte | Pannenhilfe in Ihrer Nähe"
+  description="Abschleppdienst & Pannenhilfe an 17+ Standorten in der Schweiz. Zürich, Bern, Basel, Luzern & mehr. 24/7 erreichbar, Ø 25 Min. vor Ort. Jetzt Standort wählen!"
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white">
+        Abschleppdienst <span class="text-accent">Standorte</span> Schweiz
+      </h1>
+      <p class="text-white/80 text-lg mt-4 max-w-2xl mx-auto">
+        Unser Pannendienst-Netzwerk deckt die gesamte Deutschschweiz ab. Wählen Sie Ihren Standort für lokale Informationen und schnelle Hilfe.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {locations.map(loc => (
+          <a
+            href={`/standorte/${loc.slug}`}
+            class="group bg-surface hover:bg-white border border-transparent hover:border-primary/10 rounded-xl p-6 transition-all hover:shadow-lg"
+          >
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                📍
+              </div>
+              <div>
+                <h2 class="font-heading font-bold text-lg text-primary group-hover:text-primary-light transition-colors">
+                  Abschleppdienst {loc.name}
+                </h2>
+                <p class="text-text-muted text-sm mt-1">Kanton {loc.canton} – 24/7 Pannenhilfe</p>
+                <span class="text-primary-light text-sm font-medium mt-2 inline-block group-hover:translate-x-1 transition-transform">
+                  Mehr erfahren →
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    title="Abschleppdienst in der Nähe gesucht?"
+    subtitle="Egal wo Sie in der Schweiz sind – wir sind in Ø 25 Minuten bei Ihnen. Jetzt anrufen!"
+  />
+</Layout>

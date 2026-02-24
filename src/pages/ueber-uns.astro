@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Layout
+  title="Über uns | Abschleppdienst24 – Ihr Pannendienst-Partner Schweiz"
+  description="Lernen Sie Abschleppdienst24 kennen: Ihr zuverlässiger Abschleppdienst & Pannenhilfe in der Schweiz seit 2018. 24/7 erreichbar, faire Preise, schnell vor Ort."
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white">
+        Über <span class="text-accent">Abschleppdienst24</span>
+      </h1>
+      <p class="text-white/80 text-lg mt-4 max-w-2xl mx-auto">
+        Ihr zuverlässiger Partner für Abschleppdienst und Pannenhilfe in der ganzen Schweiz.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-8">
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Wer wir sind</h2>
+          <p class="text-text-muted">
+            Abschleppdienst24 ist ein schweizweiter Anbieter für Abschleppdienst, Pannenhilfe und Fahrzeugtransport. Seit {siteConfig.foundingYear} helfen wir Autofahrerinnen und Autofahrern in der ganzen Deutschschweiz bei Pannen, Unfällen und allen Situationen, in denen professionelle Hilfe gebraucht wird. Unser Netzwerk umfasst über 17 Standorte und wächst stetig.
+          </p>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Unsere Mission</h2>
+          <p class="text-text-muted">
+            Wir glauben, dass Pannenhilfe einfach, schnell und fair sein sollte – ohne teure Mitgliedschaften oder versteckte Kosten. Deshalb haben wir Abschleppdienst24 gegründet: einen modernen Pannendienst, der für alle zugänglich ist. 24 Stunden am Tag, 7 Tage die Woche.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-accent mb-2">17+</div>
+            <p class="text-text-muted text-sm">Standorte Schweiz</p>
+          </div>
+          <div class="bg-surface rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-accent mb-2">24/7</div>
+            <p class="text-text-muted text-sm">Erreichbar</p>
+          </div>
+          <div class="bg-surface rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-accent mb-2">4.9★</div>
+            <p class="text-text-muted text-sm">Kundenbewertung</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-2xl text-primary mb-4">Warum Abschleppdienst24?</h2>
+          <ul class="space-y-3 text-text-muted">
+            <li class="flex items-start gap-3">
+              <span class="text-accent mt-0.5">✓</span>
+              <span><strong>Keine Mitgliedschaft nötig</strong> – Im Gegensatz zum TCS oder ACS können Sie unseren Service jederzeit ohne Jahresgebühr nutzen.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent mt-0.5">✓</span>
+              <span><strong>Transparente Festpreise</strong> – Sie wissen vorher, was es kostet. Keine Überraschungen, keine versteckten Zuschläge.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent mt-0.5">✓</span>
+              <span><strong>Schnelle Anfahrt</strong> – Dank unserem schweizweiten Netzwerk sind wir in durchschnittlich 25 Minuten bei Ihnen.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-accent mt-0.5">✓</span>
+              <span><strong>Professionelles Team</strong> – Alle Fahrer und Mechaniker sind ausgebildet und erfahren im Umgang mit allen Fahrzeugtypen.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</Layout>

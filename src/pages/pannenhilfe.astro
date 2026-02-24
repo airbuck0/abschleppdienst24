@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import LocationCards from '../components/LocationCards.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Layout
+  title="Pannenhilfe Schweiz 24/7 | Pannendienst & Soforthilfe ☎ 0800 24 00 24"
+  description="24/7 Pannenhilfe in der ganzen Schweiz. ✓ Starthilfe ✓ Reifenwechsel ✓ Vor-Ort-Reparatur ✓ Ø 25 Min. Anfahrt ✓ Faire Preise. Alternative zu TCS. Jetzt anrufen!"
+>
+  <section class="bg-gradient-to-br from-primary to-primary-dark py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <nav class="text-sm text-white/60 mb-4">
+            <a href="/" class="hover:text-white">Home</a>
+            <span class="mx-2">/</span>
+            <span class="text-white">Pannenhilfe</span>
+          </nav>
+          <h1 class="font-heading font-extrabold text-4xl md:text-5xl text-white leading-tight">
+            Pannenhilfe <span class="text-accent">Schweiz</span> – 24/7
+          </h1>
+          <p class="text-white/80 text-lg mt-6 max-w-lg">
+            Autopanne? Batterie leer? Motor springt nicht an? Unser Pannendienst hilft Ihnen schnell und professionell – direkt vor Ort, ohne Mitgliedschaft.
+          </p>
+          <div class="mt-8">
+            <TrustBadges />
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-2xl">
+          <h2 class="font-heading font-bold text-xl text-primary mb-4">Pannenhilfe anfordern</h2>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-heading font-bold text-2xl md:text-3xl text-primary mb-6">Pannenhilfe & Pannendienst in der ganzen Schweiz</h2>
+      <div class="space-y-4 text-text-muted">
+        <p>
+          Nicht jede <strong>Autopanne</strong> erfordert gleich einen Abschleppdienst. Oft können unsere erfahrenen <strong>Pannendienst-Mechaniker</strong> das Problem direkt vor Ort beheben – sei es eine <strong>leere Batterie</strong>, ein <strong>platter Reifen</strong> oder ein kleiner <strong>Elektronikfehler</strong>. Das spart Ihnen Zeit, Geld und Nerven.
+        </p>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Unsere Pannenhilfe-Leistungen</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div class="bg-surface rounded-xl p-4">
+            <h4 class="font-bold text-primary mb-2">🔋 Starthilfe</h4>
+            <p class="text-sm">Batterie leer? Wir überbrücken Ihr Fahrzeug professionell und prüfen die Batterie auf Zustand. Ab CHF 99.</p>
+          </div>
+          <div class="bg-surface rounded-xl p-4">
+            <h4 class="font-bold text-primary mb-2">🛞 Reifenwechsel</h4>
+            <p class="text-sm">Platter Reifen unterwegs? Wir wechseln Ihren Reifen am Strassenrand – schnell und sicher. Ab CHF 129.</p>
+          </div>
+          <div class="bg-surface rounded-xl p-4">
+            <h4 class="font-bold text-primary mb-2">🔧 Vor-Ort-Reparatur</h4>
+            <p class="text-sm">Kleinere Reparaturen führen wir direkt vor Ort durch – Sicherungen, Keilriemen, Elektronik und mehr.</p>
+          </div>
+          <div class="bg-surface rounded-xl p-4">
+            <h4 class="font-bold text-primary mb-2">⛽ Kraftstofflieferung</h4>
+            <p class="text-sm">Tank leer? Wir bringen Ihnen Benzin oder Diesel direkt an Ihren Standort.</p>
+          </div>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Pannenhilfe ohne TCS – Ihre Alternative</h3>
+        <p>
+          Im Gegensatz zum <strong>TCS</strong> oder <strong>ACS</strong> benötigen Sie bei Abschleppdienst24 <strong>keine Mitgliedschaft</strong>. Rufen Sie einfach an und erhalten Sie sofortige, professionelle Pannenhilfe. Unsere Preise sind transparent und fair – ohne Jahresgebühren oder versteckte Kosten. Viele Schweizer Versicherungen (AXA, Helvetia, Allianz, Mobiliar) übernehmen zudem die Kosten über Ihre Pannenhilfe-Zusatzversicherung.
+        </p>
+        <h3 class="font-heading font-bold text-xl text-primary mt-8">Pannenhilfe Kosten</h3>
+        <p>
+          Unsere Pannenhilfe-Preise beginnen ab <strong>CHF 99 für eine Starthilfe</strong>. Der genaue Preis hängt von der Art des Einsatzes, der Tageszeit und Ihrem Standort ab. Sie erhalten immer eine transparente Preisauskunft am Telefon, bevor wir losfahren.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+  <LocationCards limit={10} />
+  <CTABanner title="Pannenhilfe sofort!" subtitle="Rund um die Uhr, in der ganzen Schweiz. Ohne Mitgliedschaft." />
+  <FAQ />
+</Layout>
