@@ -1,0 +1,52 @@
+# Google Sites Creator - Configuration
+# Copy this file to config.yaml and fill in your values
+
+# Google API credentials
+google:
+  # Path to your OAuth 2.0 credentials JSON file
+  # Download from: https://console.cloud.google.com/apis/credentials
+  credentials_file: "credentials.json"
+  # Scopes required for Google Sites API
+  scopes:
+    - "https://www.googleapis.com/auth/sites"
+
+# Tiered structure configuration
+# Tier 1 (Money sites) <- Tier 2 (Buffer sites) <- Tier 3 (Link farms)
+tiers:
+  tier_1:
+    count: 1
+    prefix: "main-site"
+    description: "Money sites - your primary target sites"
+  tier_2:
+    count: 5
+    prefix: "buffer-site"
+    description: "Buffer sites - link to Tier 1 sites"
+    links_per_site_to_upper_tier: 2
+  tier_3:
+    count: 15
+    prefix: "support-site"
+    description: "Support sites - link to Tier 2 sites"
+    links_per_site_to_upper_tier: 3
+
+# Content settings
+content:
+  # Niche/topic for content generation
+  niche: "your niche here"
+  # Number of pages per site
+  pages_per_site: 3
+  # Keywords to target (used in content and anchor text)
+  keywords:
+    - "keyword 1"
+    - "keyword 2"
+    - "keyword 3"
+
+# Timing settings (to avoid rate limits)
+timing:
+  delay_between_sites_seconds: 10
+  delay_between_pages_seconds: 3
+  delay_between_tiers_seconds: 30
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "sites_creator.log"

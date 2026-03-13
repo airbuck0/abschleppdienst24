@@ -1,0 +1,24 @@
+# Credentials and tokens
+credentials.json
+token.pickle
+*.pickle
+
+# Config with secrets
+config/config.yaml
+
+# State and logs
+creation_state.json
+creation_report.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
